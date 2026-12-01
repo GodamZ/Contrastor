@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Contrastor</title>
+  <defs>
+    <clipPath id="tile">
+      <rect x="4" y="4" width="120" height="120" rx="26"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="4" y="4" width="120" height="120" fill="#141820"/>
+    <path d="M64 4h60v120H64z" fill="#f7f5eb"/>
+    <path d="M89 42a33 33 0 1 0 0 44" fill="none" stroke="#f7f5eb" stroke-width="14" stroke-linecap="round"/>
+    <svg x="64" y="4" width="60" height="120" viewBox="64 4 60 120">
+      <path d="M89 42a33 33 0 1 0 0 44" fill="none" stroke="#141820" stroke-width="14" stroke-linecap="round"/>
+    </svg>
+  </g>
+</svg>
