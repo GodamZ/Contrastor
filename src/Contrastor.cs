@@ -77,7 +77,7 @@ internal sealed class MainWindow : Form
         Font = new Font("Segoe UI", 10);
         AutoScaleDimensions = new SizeF(96, 96);
         AutoScaleMode = AutoScaleMode.Dpi;
-        ClientSize = new Size(640, 565);
+        ClientSize = new Size(700, 650);
         MinimumSize = new Size(370, 320);
         StartPosition = FormStartPosition.CenterScreen;
         KeyPreview = true;
@@ -171,6 +171,18 @@ internal sealed class MainWindow : Form
         };
         FormClosed += delegate { resultAnnouncement.Dispose(); };
         UpdateResults();
+    }
+
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+
+        Rectangle workArea = Screen.FromControl(this).WorkingArea;
+        int width = Math.Min(Width, workArea.Width);
+        int height = Math.Min(Height, workArea.Height);
+        if (width != Width || height != Height)
+            SetBounds(workArea.Left + (workArea.Width - width) / 2,
+                workArea.Top + (workArea.Height - height) / 2, width, height);
     }
 
     private static void EmphasizeLargeText(RichTextBox text)
