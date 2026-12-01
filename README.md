@@ -5,7 +5,7 @@ Contrastor is a lightweight Windows app for accessibility audits. Sample colors 
 ## Getting started
 
 - **Portable version** — Run `dist/Contrastor.exe`.
-- **Installed version** — Run `dist/Contrastor-Installation.exe` and select **Installer ou mettre à jour** (Install or update). Contrastor installs for your Windows account and appears in the Start menu. To uninstall it, run the same installer and select **Désinstaller** (Uninstall).
+- **Installed version** — Run `dist/Contrastor-Installation.exe` and select **Installer ou mettre à jour** (Install or update). Contrastor installs for your Windows account and creates shortcuts on your desktop and in the Start menu. To remove the app and both shortcuts, run the same installer and select **Désinstaller** (Uninstall).
 
 Contrastor works offline and requires .NET Framework 4.8 or later. Windows 10 version 1903 and later and Windows 11 include a compatible version. Both executables are unsigned. The app and installer currently use French labels.
 

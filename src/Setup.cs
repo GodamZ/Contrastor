@@ -10,8 +10,10 @@ internal static class Setup
     private static readonly string InstallDirectory = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Contrastor");
     private static readonly string Executable = Path.Combine(InstallDirectory, "Contrastor.exe");
-    private static readonly string Shortcut = Path.Combine(
+    private static readonly string StartMenuShortcut = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Contrastor.lnk");
+    private static readonly string DesktopShortcut = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Contrastor.lnk");
 
     [STAThread]
     private static void Main()
@@ -32,7 +34,8 @@ internal static class Setup
             dialog.Controls.Add(panel);
             panel.Controls.Add(new Label { Text = "Installation pour votre compte Windows.", AutoSize = true });
             var install = new Button { Text = "&Installer ou mettre à jour", AutoSize = true };
-            var uninstall = new Button { Text = "&Désinstaller", AutoSize = true, Enabled = File.Exists(Executable) || File.Exists(Shortcut) };
+            var uninstall = new Button { Text = "&Désinstaller", AutoSize = true,
+                Enabled = File.Exists(Executable) || File.Exists(StartMenuShortcut) || File.Exists(DesktopShortcut) };
             panel.Controls.Add(install);
             panel.Controls.Add(uninstall);
             dialog.AcceptButton = install;
@@ -42,7 +45,7 @@ internal static class Setup
                 {
                     Install();
                     uninstall.Enabled = true;
-                    if (MessageBox.Show(dialog, "Contrastor est disponible dans le menu Démarrer. L’ouvrir maintenant ?",
+                    if (MessageBox.Show(dialog, "Contrastor est disponible sur le Bureau et dans le menu Démarrer. L’ouvrir maintenant ?",
                         "Installation terminée", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
                     {
                         Process.Start(Executable);
@@ -52,14 +55,15 @@ internal static class Setup
             };
             uninstall.Click += delegate
             {
-                if (MessageBox.Show(dialog, "Supprimer Contrastor et son raccourci du menu Démarrer ?",
+                if (MessageBox.Show(dialog, "Supprimer Contrastor et ses raccourcis du Bureau et du menu Démarrer ?",
                     "Désinstallation", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
                     MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                     return;
                 Run(dialog, delegate
                 {
                     File.Delete(Executable);
-                    File.Delete(Shortcut);
+                    File.Delete(StartMenuShortcut);
+                    File.Delete(DesktopShortcut);
                     if (Directory.Exists(InstallDirectory) &&
                         Directory.GetFileSystemEntries(InstallDirectory).Length == 0)
                         Directory.Delete(InstallDirectory);
@@ -100,7 +104,8 @@ internal static class Setup
             else
                 File.Move(temporary, Executable);
 
-            CreateShortcut();
+            CreateShortcut(StartMenuShortcut);
+            CreateShortcut(DesktopShortcut);
         }
         finally
         {
@@ -108,13 +113,13 @@ internal static class Setup
         }
     }
 
-    private static void CreateShortcut()
+    private static void CreateShortcut(string shortcut)
     {
         object shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell", true));
         try
         {
             object link = shell.GetType().InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell,
-                new object[] { Shortcut });
+                new object[] { shortcut });
             try
             {
                 Type type = link.GetType();
