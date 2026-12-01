@@ -125,6 +125,7 @@ internal static class Setup
                 Type type = link.GetType();
                 type.InvokeMember("TargetPath", BindingFlags.SetProperty, null, link, new object[] { Executable });
                 type.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, link, new object[] { InstallDirectory });
+                type.InvokeMember("IconLocation", BindingFlags.SetProperty, null, link, new object[] { Executable + ",0" });
                 type.InvokeMember("Save", BindingFlags.InvokeMethod, null, link, null);
             }
             finally

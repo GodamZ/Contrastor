@@ -393,6 +393,11 @@ internal static class Program
     {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new MainWindow());
+        using (Icon icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath))
+        using (var window = new MainWindow())
+        {
+            window.Icon = icon;
+            Application.Run(window);
+        }
     }
 }
